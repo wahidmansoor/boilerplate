@@ -1,0 +1,22 @@
+﻿# Node / Next.js
+node_modules/
+.next/
+dist/
+out/
+coverage/
+
+# Python
+.venv/
+__pycache__/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Env
+.env
+.env.*
+!.env.example

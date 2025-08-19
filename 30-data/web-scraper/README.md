@@ -1,0 +1,2 @@
+﻿## web-scraper
+Boilerplate placeholder.

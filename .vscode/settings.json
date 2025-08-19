@@ -1,0 +1,6 @@
+﻿{
+  "files.eol": "\n",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.exclude": { "**/node_modules": true, "**/.next": true, "**/dist": true }
+}

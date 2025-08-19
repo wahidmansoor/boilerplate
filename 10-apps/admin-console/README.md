@@ -1,0 +1,2 @@
+﻿## admin-console
+Boilerplate placeholder.

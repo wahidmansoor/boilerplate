@@ -1,0 +1,22 @@
+collection: boilerplates
+owner: you
+items:
+  - { id: oncovista-cdss-shell, path: 10-apps/oncovista-cdss-shell, status: active }
+  - { id: palliative-calculators, path: 10-apps/palliative-calculators, status: planned }
+  - { id: admin-console, path: 10-apps/admin-console, status: planned }
+  - { id: fastapi-service, path: 20-backend/fastapi-service, status: planned }
+  - { id: rag-service, path: 20-backend/rag-service, status: planned }
+  - { id: supabase-edge-kit, path: 20-backend/supabase-edge-kit, status: planned }
+  - { id: pdf-pipeline, path: 30-data/pdf-pipeline, status: planned }
+  - { id: web-scraper, path: 30-data/web-scraper, status: planned }
+  - { id: etl-supabase, path: 30-data/etl-supabase, status: planned }
+  - { id: win-cli-utils, path: 40-automation/win-cli-utils, status: planned }
+  - { id: ai-prompt-pack, path: 40-automation/ai-prompt-pack, status: planned }
+  - { id: lmstudio-client, path: 50-ml/lmstudio-client, status: planned }
+  - { id: finetune-prep, path: 50-ml/finetune-prep, status: planned }
+  - { id: docker-compose-stack, path: 60-devops/docker-compose-stack, status: planned }
+  - { id: ci-cd-actions, path: 60-devops/ci-cd-actions, status: planned }
+  - { id: replit-monorepo, path: 60-devops/replit-monorepo, status: planned }
+  - { id: electron-offline, path: 70-desktop/electron-offline, status: planned }
+  - { id: consult-note-generator, path: 80-templates/consult-note-generator, status: planned }
+  - { id: sql-schemas, path: 80-templates/sql-schemas, status: planned }

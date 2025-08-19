@@ -1,0 +1,2 @@
+﻿## electron-offline
+Boilerplate placeholder.

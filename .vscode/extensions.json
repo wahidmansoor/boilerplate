@@ -1,0 +1,13 @@
+﻿{
+  "recommendations": [
+    "GitHub.copilot",
+    "GitHub.copilot-chat",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-toolsai.jupyter",
+    "ms-playwright.playwright",
+    "ms-azuretools.vscode-docker"
+  ]
+}
