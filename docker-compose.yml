@@ -1,0 +1,28 @@
+
+services:
+  api:
+    build: ./20-backend/fastapi-service
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./20-backend/fastapi-service/.env
+
+  web:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - ./10-apps/oncovista-cdss-shell:/app
+      - web_node_modules:/app/node_modules
+    command: sh -c "npm ci || npm install && npm run dev"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  web_node_modules:

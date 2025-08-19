@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import { useMutation } from "@tanstack/react-query";
+import { postJSON } from "@/lib/api";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import CopySummary from "@/components/common/CopySummary";
@@ -54,6 +56,55 @@ const ECOG: Record<
     hint: "Certification context only.",
   },
 };
+function ApiEcogCard() {
+  const [score, setScore] = useState<number>(0);
+  const m = useMutation({
+    mutationFn: (s: number) =>
+      postJSON<{
+        score: number;
+        label: string;
+        description: string;
+        advice: string;
+      }>("/api/ecog/normalize", { score: s }),
+  });
+
+  return (
+    <div className="mt-6 rounded-2xl border p-4">
+      <div className="mb-2 font-medium">Normalize ECOG via API</div>
+      <div className="flex items-center gap-3">
+        <select
+          className="rounded border bg-background px-3 py-2"
+          value={score}
+          onChange={(e) => setScore(parseInt(e.target.value))}
+        >
+          {[0, 1, 2, 3, 4].map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
+        </select>
+        <button
+          onClick={() => m.mutate(score)}
+          className="rounded-md border px-3 py-2 hover:bg-accent"
+        >
+          Call API
+        </button>
+      </div>
+
+      {m.isPending && <p className="mt-3 text-sm opacity-70">Calling API…</p>}
+      {"error" in m && m.error && (
+        <p className="mt-3 text-sm text-red-600">{String(m.error)}</p>
+      )}
+      {m.data && (
+        <div className="mt-3 text-sm leading-6">
+          <div className="font-semibold">{m.data.label}</div>
+          <div className="opacity-80">{m.data.description}</div>
+          <div className="mt-1 italic">{m.data.advice}</div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function PalliativePage() {
   const [value, setValue] = useState<string>("");
@@ -101,8 +152,12 @@ Note: This tool supports, not replaces, clinical judgment.`
           {current ? (
             <div className="space-y-2 rounded-lg border p-4">
               <div className="font-medium">{current.title}</div>
-              <p className="text-sm text-muted-foreground">{current.definition}</p>
-              <p className="text-xs text-muted-foreground">Hint: {current.hint}</p>
+              <p className="text-sm text-muted-foreground">
+                {current.definition}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Hint: {current.hint}
+              </p>
               <div className="pt-2">
                 <CopySummary text={summary} />
               </div>
@@ -114,10 +169,14 @@ Note: This tool supports, not replaces, clinical judgment.`
           )}
 
           <p className="text-xs text-muted-foreground">
-            ⚕️ For clinical use only. This tool doesn’t replace clinical judgment.
+            ⚕️ For clinical use only. This tool doesn’t replace clinical
+            judgment.
           </p>
         </CardContent>
       </Card>
+
+      {/* quick API demo */}
+      <ApiEcogCard />
 
       {/* print-friendly clinical note */}
       {current ? <NoteBlock title="ECOG note" body={noteBody} /> : null}
