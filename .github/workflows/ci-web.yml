@@ -1,0 +1,38 @@
+﻿name: web-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 10-apps/oncovista-cdss-shell
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: "10-apps/oncovista-cdss-shell/package-lock.json"
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint -- --no-cache
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build
+        env:
+          # build-time public env (doesn't need the API actually running)
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+        run: npm run build
